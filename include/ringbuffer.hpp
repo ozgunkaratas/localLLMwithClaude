@@ -23,6 +23,7 @@ public:
         }
         buffer_[head_] = value;
         head_ = (head_ + 1) % capacity_;
+        ++count_;
         return true;
     }
 
@@ -33,12 +34,11 @@ public:
         }
         out = buffer_[tail_];
         tail_ = (tail_ + 1) % capacity_;
+        --count_;
         return true;
     }
 
-    std::size_t size() const {
-        return (head_ + capacity_ - tail_) % capacity_;
-    }
+    std::size_t size() const { return count_; }
 
     std::size_t capacity() const { return capacity_; }
     bool empty() const { return size() == 0; }
@@ -49,4 +49,5 @@ private:
     std::size_t capacity_;
     std::size_t head_ = 0;  // next write position
     std::size_t tail_ = 0;  // next read position
+    std::size_t count_ = 0; // number of stored elements
 };
