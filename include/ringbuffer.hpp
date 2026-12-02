@@ -37,7 +37,7 @@ public:
     }
 
     std::size_t size() const {
-        return (head_ + capacity_ - tail_) % capacity_;
+        return (head_ >= tail_) ? (head_ - tail_) : (capacity_ - (tail_ - head_));
     }
 
     std::size_t capacity() const { return capacity_; }
