@@ -18,26 +18,29 @@ public:
 
     // Returns false if the buffer is full.
     bool push(const T& value) {
-        if (full()) {
+        if (size_ == capacity_) {
             return false;
         }
         buffer_[head_] = value;
         head_ = (head_ + 1) % capacity_;
+        ++size_;
         return true;
     }
 
     // Returns false if the buffer is empty.
     bool pop(T& out) {
-        if (empty()) {
+        if (size_ == 0) {
             return false;
         }
         out = buffer_[tail_];
         tail_ = (tail_ + 1) % capacity_;
+        --size_;
         return true;
     }
 
+    // Current number of elements in the buffer.
     std::size_t size() const {
-        return (head_ >= tail_) ? (head_ - tail_) : (capacity_ - (tail_ - head_));
+        return size_;
     }
 
     std::size_t capacity() const { return capacity_; }
@@ -47,6 +50,7 @@ public:
 private:
     std::vector<T> buffer_;
     std::size_t capacity_;
+    std::size_t size_ = 0;  // number of elements currently stored
     std::size_t head_ = 0;  // next write position
     std::size_t tail_ = 0;  // next read position
-};
+    };
